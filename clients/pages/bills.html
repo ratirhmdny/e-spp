@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Tagihan - E-SPP System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/bills.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>E-SPP System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="adminMenu" style="display: none;">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-users me-1"></i>Manajemen
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="users.html">Mahasiswa</a></li>
+                            <li><a class="dropdown-item" href="programs.html">Program Studi</a></li>
+                            <li><a class="dropdown-item active" href="bills.html">Tagihan</a></li>
+                            <li><a class="dropdown-item" href="payments.html">Pembayaran</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" id="studentBillMenu" style="display: none;">
+                        <a class="nav-link active" href="bills.html">
+                            <i class="fas fa-file-invoice me-1"></i>Tagihan
+                        </a>
+                    </li>
+                    <li class="nav-item" id="studentPaymentMenu" style="display: none;">
+                        <a class="nav-link" href="payments.html">
+                            <i class="fas fa-receipt me-1"></i>Pembayaran
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i><span class="user-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item text-danger" href="logout.html">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-file-invoice me-2"></i>Manajemen Tagihan</h1>
+            <button class="btn btn-primary" id="addBillBtn">
+                <i class="fas fa-plus me-2"></i>Tambah Tagihan
+            </button>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="searchBills" placeholder="Cari tagihan...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingSpinner" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div class="card" id="billsCard" style="display: none;">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mahasiswa</th>
+                                <th>Judul</th>
+                                <th>Jumlah</th>
+                                <th>Jatuh Tempo</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billsTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-center mt-4">
+                    <nav id="pagination"></nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Modal -->
+    <div class="modal fade" id="billModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="billModalLabel">Tambah Tagihan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="billForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="billId">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="user_id" class="form-label">Mahasiswa *</label>
+                                <select class="form-select" id="user_id" required>
+                                    <option value="">Pilih Mahasiswa</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Judul Tagihan *</label>
+                                <input type="text" class="form-control" id="title" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Deskripsi</label>
+                            <textarea class="form-control" id="description" rows="2"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="amount" class="form-label">Jumlah *</label>
+                                <input type="number" class="form-control" id="amount" required min="0">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label for="due_date" class="form-label">Jatuh Tempo *</label>
+                                <input type="date" class="form-control" id="due_date" required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label for="status" class="form-label">Status *</label>
+                                <select class="form-select" id="status" required>
+                                    <option value="unpaid">Belum Lunas</option>
+                                    <option value="paid">Lunas</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api-client.js?v=2"></script>
+    <script src="../assets/js/auth.js?v=2"></script>
+    <script src="../assets/js/bills-handler.js?v=2"></script>
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const user = Auth.getCurrentUser();
+        if (user && (user.role === 'admin' || user.role === 'staff')) {
+            document.getElementById('adminMenu').style.display = 'block';
+        } else if (user && user.role === 'mahasiswa') {
+            document.getElementById('studentBillMenu').style.display = 'block';
+            document.getElementById('studentPaymentMenu').style.display = 'block';
+        }
+    });
+</script>
+</body>
+
+</html>

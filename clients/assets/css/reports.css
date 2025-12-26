@@ -1,0 +1,521 @@
+/* ========================================
+   Reports Specific Styles
+   ======================================== */
+
+/* Page Header */
+.container-fluid>.d-flex.justify-content-between {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    padding: 2rem;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+    color: white;
+}
+
+.container-fluid>.d-flex.justify-content-between h3 {
+    color: white;
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.container-fluid>.d-flex.justify-content-between h3 i {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Print Button */
+.btn-success {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+}
+
+/* Filter Card */
+.card.card-body.mb-4.no-print {
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+}
+
+.card.card-body.mb-4.no-print form {
+    margin: 0;
+}
+
+/* Form Labels */
+.form-label {
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Form Controls */
+.form-control,
+.form-select,
+select.form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus,
+select.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.1);
+}
+
+/* Filter Button */
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    border: none;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+}
+
+/* Active Filters Alert */
+.alert-info {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-left: 4px solid #3b82f6;
+    color: #1e40af;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+/* Loading Spinner */
+#loadingSpinner {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#loadingSpinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+}
+
+/* Summary Cards */
+.row.mb-4 .card {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.row.mb-4 .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.row.mb-4 .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+
+.row.mb-4 .card.bg-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.row.mb-4 .card.bg-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+}
+
+.row.mb-4 .card.bg-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+}
+
+.row.mb-4 .card.bg-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+}
+
+.row.mb-4 .card.bg-secondary {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important;
+}
+
+.row.mb-4 .card-body {
+    padding: 1.5rem;
+}
+
+.row.mb-4 .card-body h5 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    opacity: 0.9;
+}
+
+.row.mb-4 .card-body h3,
+.row.mb-4 .card-body h4 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Progress Bar in Summary Card */
+.progress {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+/* Report Content Card */
+#reportContent .card {
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+#reportContent .card-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 2px solid #e2e8f0;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+#reportContent .card-body {
+    padding: 1.5rem;
+}
+
+/* Table Styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table-bordered {
+    border: 1px solid #e2e8f0;
+}
+
+.table thead.table-dark th {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+.table thead.table-light th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 0.875rem 1rem;
+    vertical-align: middle;
+    border-color: #f1f5f9;
+    font-size: 0.9375rem;
+    color: #334155;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f8fafc;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Status Badges in Table */
+.badge {
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+/* Program Distribution List */
+#programDistributionList .list-group-item {
+    border: 1px solid #e2e8f0;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem !important;
+}
+
+#programDistributionList .list-group-item:hover {
+    background-color: #f8fafc;
+    transform: translateX(4px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.program-name {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.program-count {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.program-bar {
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.program-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+    transition: width 0.6s ease;
+    border-radius: 0.25rem;
+}
+
+/* Amount Styling */
+.amount-text {
+    font-weight: 600;
+    color: #059669;
+}
+
+/* Date Styling */
+.date-text {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* NIM Styling */
+.nim-text {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #6366f1;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        font-size: 12pt;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .card {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+
+    .card-header {
+        background: #f8f9fa !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .table {
+        border-collapse: collapse;
+    }
+
+    .table thead th {
+        background: #f8f9fa !important;
+        color: #000 !important;
+        border: 1px solid #dee2e6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .table tbody td {
+        border: 1px solid #dee2e6 !important;
+    }
+
+    .badge {
+        border: 1px solid #000;
+    }
+
+    /* Force colors for summary cards */
+    .row.mb-4 .card {
+        border: 2px solid #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .row.mb-4 .card.bg-primary,
+    .row.mb-4 .card.bg-success,
+    .row.mb-4 .card.bg-warning,
+    .row.mb-4 .card.bg-info,
+    .row.mb-4 .card.bg-secondary {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    h3,
+    h4,
+    h5 {
+        page-break-after: avoid;
+    }
+}
+
+/* Empty State */
+.empty-state {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 5rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state h4 {
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    font-size: 0.9375rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .container-fluid>.d-flex.justify-content-between {
+        padding: 1.5rem;
+    }
+
+    .container-fluid>.d-flex.justify-content-between h3 {
+        font-size: 1.5rem;
+    }
+
+    .row.mb-4 .card-body h3,
+    .row.mb-4 .card-body h4 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container-fluid>.d-flex.justify-content-between {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.25rem;
+    }
+
+    .container-fluid>.d-flex.justify-content-between h3 {
+        font-size: 1.375rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-success {
+        width: 100%;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 0.625rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .row.mb-4 .col-md-3 {
+        margin-bottom: 1rem;
+    }
+
+    #reportContent .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card.card-body.mb-4.no-print {
+        padding: 1rem;
+    }
+
+    .form-control,
+    .form-select,
+    select.form-control {
+        font-size: 0.875rem;
+    }
+
+    .table {
+        font-size: 0.8125rem;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.625rem;
+    }
+}

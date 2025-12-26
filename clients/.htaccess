@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteBase /e-spp-app/clients/
+
+# Redirect root of clients/ to pages/dashboard.html
+RewriteRule ^$ pages/dashboard.html [L,R=301]

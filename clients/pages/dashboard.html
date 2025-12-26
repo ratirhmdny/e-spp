@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-SPP System - Sistem Pembayaran SPP Elektronik">
+    <title>Dashboard - E-SPP System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS - Taruh file ini di folder ../assets/css/ -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <!-- Brand Logo -->
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                E-SPP System
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Left Navigation -->
+                <ul class="navbar-nav me-auto">
+                    <!-- Dashboard Link -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+
+                    <!-- Admin Menu (Hidden by default) -->
+                    <li class="nav-item dropdown" id="adminMenu" style="display: none;">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-users me-1"></i>Manajemen
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="users.html">
+                                    <i class="fas fa-user-graduate me-2"></i>Mahasiswa
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="programs.html">
+                                    <i class="fas fa-book me-2"></i>Program Studi
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="bills.html">
+                                    <i class="fas fa-file-invoice me-2"></i>Tagihan
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="payments.html">
+                                    <i class="fas fa-credit-card me-2"></i>Pembayaran
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="reports/payments.html">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i>Laporan Pembayaran
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="reports/students.html">
+                                    <i class="fas fa-user-graduate me-2"></i>Laporan Mahasiswa
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Student Menu - Bills (Hidden by default) -->
+                    <li class="nav-item" id="studentBillMenu" style="display: none;">
+                        <a class="nav-link" href="bills.html">
+                            <i class="fas fa-file-invoice me-1"></i>Tagihan
+                        </a>
+                    </li>
+
+                    <!-- Student Menu - Payments (Hidden by default) -->
+                    <li class="nav-item" id="studentPaymentMenu" style="display: none;">
+                        <a class="nav-link" href="payments.html">
+                            <i class="fas fa-receipt me-1"></i>Pembayaran
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navigation - User Menu -->
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span class="user-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item text-danger" href="logout.html">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container-fluid py-4">
+        <!-- Dashboard Header Section -->
+        <section class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Selamat datang, <span class="user-name">User</span>!
+                        <span class="badge bg-primary ms-2 user-role">Role</span>
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="text-muted">
+                        <i class="fas fa-calendar me-1"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3">Memuat data...</p>
+        </div>
+
+        <!-- Statistics Cards Section -->
+        <section id="statsCards" class="mb-4" style="display: none;">
+            <!-- Admin/Staff Statistics -->
+            <div id="adminStats" class="row" style="display: none;">
+                <!-- Total Users Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stats-card primary">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="totalUsers">0</h3>
+                                <p class="text-muted mb-0">Total Mahasiswa</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Programs Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stats-card success">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="totalPrograms">0</h3>
+                                <p class="text-muted mb-0">Program Studi</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-graduation-cap fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Collected Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stats-card info">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="totalCollected">Rp 0</h3>
+                                <p class="text-muted mb-0">Total Terkumpul</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-money-bill-wave fa-2x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unpaid Bills Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stats-card warning">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="unpaidBills">0</h3>
+                                <p class="text-muted mb-0">Tagihan Belum Lunas</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-clock fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Statistics -->
+            <div id="mahasiswaStats" class="row" style="display: none;">
+                <!-- Total Bills Card -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="stats-card primary">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="totalBills">0</h3>
+                                <p class="text-muted mb-0">Total Tagihan</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-file-invoice fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paid Bills Card -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="stats-card success">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="paidBills">0</h3>
+                                <p class="text-muted mb-0">Tagihan Lunas</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Paid Card -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="stats-card info">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-0" id="totalPaid">Rp 0</h3>
+                                <p class="text-muted mb-0">Total Dibayar</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-receipt fa-2x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section (Admin/Staff Only) -->
+        <section id="chartsSection" class="row mb-4" style="display: none;">
+            <!-- Monthly Payment Chart -->
+            <div class="col-lg-8 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>Grafik Pembayaran Per Bulan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="paymentsMonthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program Payment Chart -->
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie me-2"></i>Pembayaran per Program
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="paymentsProgramChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Widgets Section -->
+        <section class="row mb-4">
+            <!-- Recent Activity Widget (Admin/Staff Only) -->
+            <div class="col-lg-6 mb-4" id="activityLogSection" style="display: none;">
+                <div class="card h-100">
+                    <div class="card-header bg-white border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 text-primary">
+                                <i class="fas fa-history me-2"></i>Aktivitas Terbaru
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="activityLogList">
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary spinner-sm" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overdue Bills Widget -->
+            <div class="col-lg-6 mb-4" id="overdueBillsSection">
+                <div class="card h-100">
+                    <div class="card-header bg-white border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 text-danger">
+                                <i class="fas fa-exclamation-circle me-2"></i>Tagihan Jatuh Tempo
+                            </h5>
+                            <a href="bills.html" class="btn btn-sm btn-outline-danger btn-pill">
+                                Lihat Semua
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="overdueBillsList">
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-danger spinner-sm" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom JavaScript Files -->
+    <script src="../assets/js/api-client.js?v=2"></script>
+    <script src="../assets/js/auth.js?v=2"></script>
+    <script src="../assets/js/dashboard-handler.js?v=2"></script>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Set current date in Indonesian format
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        // Show/hide menu items based on user role
+        const user = Auth.getCurrentUser();
+        if (user) {
+            // Display user information
+            const userNameElements = document.querySelectorAll('.user-name');
+            const userRoleElements = document.querySelectorAll('.user-role');
+
+            userNameElements.forEach(el => el.textContent = user.name || 'User');
+            userRoleElements.forEach(el => el.textContent = user.role || 'Role');
+
+            // Show appropriate menu based on role
+            if (user.role === 'admin' || user.role === 'staff') {
+                document.getElementById('adminMenu').style.display = 'block';
+            } else if (user.role === 'mahasiswa') {
+                document.getElementById('studentBillMenu').style.display = 'block';
+                document.getElementById('studentPaymentMenu').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+
+</html>
